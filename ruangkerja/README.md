@@ -1,0 +1,34 @@
+# Ruangkerja
+
+Aplikasi manajemen karyawan berbahasa Indonesia dengan Node.js 24. Admin dapat menambah, mengubah, mencari, dan menghapus profil, melihat anggota per departemen, serta mengekspor hasil filter ke CSV. Email kerja bersifat unik. Aplikasi menolak pembaruan apabila versi profil berubah sejak formulir dibuka.
+
+## Jalankan di komputer
+
+Dari folder utama repositori, jalankan:
+
+```sh
+cd ruangkerja
+npm ci
+npm start
+```
+
+Buka http://127.0.0.1:3000. Mode demo lokal menyediakan 12 profil fiktif dan menyimpan perubahan di `data/ruangkerja.db` (SQLite). Server demo hanya menerima koneksi loopback. Untuk menjalankan pengujian, gunakan `npm test`.
+
+## Deploy dari GitHub ke Skalo
+
+1. Di akun Skalo Anda, siapkan proyek aplikasi dan database PostgreSQL yang dapat diakses oleh aplikasi. Salin URL koneksi lengkap sesuai konfigurasi TLS penyedia.
+2. Hubungkan repositori GitHub `SukmadiArdi/Workshop` dan pilih cabang `main`. Gunakan `ruangkerja` sebagai direktori kerja dan konteks build. Folder ini memuat `Dockerfile` dan `package-lock.json`.
+3. Untuk build berbasis Docker, gunakan `Dockerfile` di folder tersebut. Untuk runtime Node native, gunakan Node.js 24, perintah instalasi `npm ci --omit=dev`, dan perintah mulai `npm start`.
+4. Atur variabel di pengaturan aplikasi sebelum deploy.
+
+| Variabel | Nilai |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `DATABASE_URL` | URL PostgreSQL dari penyedia. Akun database harus dapat membuat tabel dan mengelola baris. |
+| `ADMIN_PASSWORD` | Kata sandi admin unik minimal 12 karakter. Simpan sebagai secret. |
+| `PORT` | Gunakan port yang disediakan platform. Nilai bawaan aplikasi adalah `3000`. |
+
+5. Jalankan satu instance aplikasi dan aktifkan akses HTTPS. Sesi admin disimpan di memori selama maksimal delapan jam dan berakhir saat aplikasi dimulai ulang. Profil karyawan disimpan di PostgreSQL. Tabel dibuat otomatis pada startup.
+6. Setelah deployment berhasil, buka `/health` di domain aplikasi. Respons yang diharapkan adalah `{"ok":true}`. Buka halaman utama, masuk sebagai admin, lalu tambahkan karyawan pertama.
+
+Dashboard Skalo tersedia di https://app.skalo.id/. Nama menu dan opsi build dapat berbeda menurut workspace. Database lokal, kata sandi, dan URL koneksi produksi tidak disertakan dalam repositori.

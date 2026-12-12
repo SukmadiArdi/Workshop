@@ -67,6 +67,7 @@ export async function openDatabase() {
     }
   }
   return {
+    listHealth: () => query('SELECT 1'),
     list: () => query('SELECT * FROM rk_employees ORDER BY name, id'),
     add, close,
     async update(id, e) {

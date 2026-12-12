@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#143e36"><meta name="description" content="Direktori karyawan dan departemen Ruangkerja.">
+  <title>Direktori karyawan · Ruangkerja</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/icons.css"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="/" aria-label="Ruangkerja, beranda"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span>Ruangkerja</a>
+  <nav aria-label="Navigasi utama"><button data-tab="directory" class="selected"><i class="ti ti-users"></i>Direktori</button><button data-tab="departments"><i class="ti ti-building-community"></i>Departemen</button></nav>
+  <div class="identity"><span class="avatar admin">HR</span><div><strong>Admin HR</strong><small id="mode">Ruang kerja</small></div><button id="logout" class="icon" aria-label="Keluar" title="Keluar" hidden><i class="ti ti-logout"></i></button></div>
+</div></header>
+<main id="workspace" hidden>
+  <div class="crumb"><i class="ti ti-layout-dashboard"></i> Ruang kerja <i class="ti ti-chevron-right"></i> <span id="crumb"></span></div>
+  <section class="intro"><div><h1 id="title">Direktori karyawan</h1><p id="subtitle">Kelola profil, jabatan, dan status kerja anggota tim Anda.</p></div><button class="primary" id="create"><i class="ti ti-plus"></i> Tambah karyawan</button></section>
+  <section class="stats" aria-label="Ringkasan karyawan">
+    <article class="total"><div class="arcs" aria-hidden="true"></div><div class="stat-label"><i class="ti ti-users-group"></i>Total karyawan</div><div class="number" id="total">–</div></article>
+    <article><div class="stat-label"><i class="ti ti-id-badge-2 mint"></i>Karyawan tetap</div><div class="number" id="tetap">–</div></article>
+    <article><div class="stat-label"><i class="ti ti-file-contract blue"></i>Karyawan kontrak</div><div class="number" id="kontrak">–</div></article>
+    <article><div class="stat-label"><i class="ti ti-school amber"></i>Peserta magang</div><div class="number" id="magang">–</div></article>
+  </section>
+  <section class="panel" id="directory"><div class="section-head"><h2>Daftar karyawan</h2><button id="export" class="secondary"><i class="ti ti-download"></i>Ekspor CSV</button></div>
+    <div class="toolbar"><label class="search"><i class="ti ti-search"></i><input type="search" id="search" placeholder="Cari nama, email, atau jabatan" aria-label="Cari karyawan"></label>
+      <div class="filters"><label class="select"><i class="ti ti-building"></i><select id="dept" aria-label="Filter departemen"><option value="">Semua departemen</option></select></label>
+      <label class="select"><i class="ti ti-adjustments-horizontal"></i><select id="status" aria-label="Filter status kerja"><option value="">Semua status</option><option>Tetap</option><option>Kontrak</option><option>Magang</option></select></label></div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Nama karyawan</th><th>Departemen</th><th>Jabatan</th><th>Status kerja</th><th><span class="sr">Aksi</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="empty" class="empty" hidden><i class="ti ti-users"></i><h3 id="empty-title"></h3><p id="empty-copy"></p></div>
+    <footer><span id="range" aria-live="polite"></span><div class="pager"><button id="prev" class="icon" aria-label="Halaman sebelumnya">‹</button><b id="page"></b><button id="next" class="icon" aria-label="Halaman berikutnya">›</button></div></footer>
+  </section>
+  <section class="panel" id="departments" hidden><div class="section-head"><h2>Daftar departemen</h2></div><div id="groups"></div></section>
+</main>
+<div id="notice" role="status"></div>
+<section id="login" class="login panel" hidden><div class="brand"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span>Ruangkerja</div><h1>Masuk sebagai admin</h1><p>Masuk untuk mengelola direktori karyawan.</p><form id="login-form"><label>Kata sandi<input id="password" type="password" required autocomplete="current-password"></label><p class="error" id="login-error" role="alert"></p><button class="primary">Masuk</button></form></section>
+<dialog id="editor"><form id="employee-form"><div class="dialog-head"><h2 id="editor-title"></h2><button type="button" class="icon close" aria-label="Tutup">×</button></div>
+  <div class="form-fields"><label>Nama lengkap<input name="name" maxlength="100" required></label><label>Email kerja<input name="email" type="email" maxlength="254" required></label>
+  <label>Departemen<input name="department" maxlength="80" list="dept-list" required><datalist id="dept-list"></datalist></label><label>Jabatan<input name="role" maxlength="100" required></label><label>Status kerja<select name="employment"><option>Tetap</option><option>Kontrak</option><option>Magang</option></select></label><label>Tanggal bergabung<input name="joined" type="date" required></label></div>
+  <p class="error" id="form-error" role="alert"></p><div class="actions"><button id="delete" type="button" class="danger">Hapus</button><button type="button" class="secondary close">Batal</button><button class="primary" id="save">Simpan</button></div>
+</form></dialog>
+<dialog id="confirm"><div class="dialog-head"><h2>Hapus karyawan?</h2></div><p id="confirm-copy"></p><p class="error" id="delete-error" role="alert"></p><div class="actions"><button class="secondary close">Batal</button><button class="destructive" id="remove">Hapus karyawan</button></div></dialog>
+</body></html>
