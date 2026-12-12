@@ -1,0 +1,12 @@
+{
+  "name": "ruangkerja",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Direktori karyawan untuk tim HR",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": "24.x" }
+}
