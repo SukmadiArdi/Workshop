@@ -56,16 +56,21 @@ function employee(data) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(result.joined) || !Number.isFinite(+date) || date.toISOString().slice(0,10) !== result.joined) throw fail(400, 'Tanggal bergabung tidak valid.');
   return result;
 }
-const assets = new Map(Object.entries({
-  '/':'public/index.html','/app.js':'public/app.js','/style.css':'public/style.css',
-  '/icons.css':'node_modules/@tabler/icons-webfont/dist/tabler-icons.min.css'
-}));
-const iconDirectory = 'node_modules/@tabler/icons-webfont/dist/fonts/';
-for (const file of await readdir(new URL('./' + iconDirectory, import.meta.url))) {
-  if (/^tabler-icons[.][a-z0-9-]+[.]woff2$/.test(file)) assets.set('/fonts/' + file, iconDirectory + file);
+const iconStylesheet = new URL(import.meta.resolve('@tabler/icons-webfont/dist/tabler-icons.min.css'));
+const assets = new Map([
+  ['/', new URL('./public/index.html', import.meta.url)],
+  ['/app.js', new URL('./public/app.js', import.meta.url)],
+  ['/style.css', new URL('./public/style.css', import.meta.url)],
+  ['/icons.css', iconStylesheet]
+]);
+const iconDirectory = new URL('./fonts/', iconStylesheet);
+for (const file of await readdir(iconDirectory)) {
+  if (/^tabler-icons[.][a-z0-9-]+[.]woff2$/.test(file)) assets.set('/fonts/' + file, new URL(file, iconDirectory));
 }
-for (const weight of [400,500,600,700]) assets.set('/fonts/dm-' + weight + '.woff2',
-  'node_modules/@fontsource/dm-sans/files/dm-sans-latin-' + weight + '-normal.woff2');
+for (const weight of [400,500,600,700]) {
+  const font = import.meta.resolve('@fontsource/dm-sans/files/dm-sans-latin-' + weight + '-normal.woff2');
+  assets.set('/fonts/dm-' + weight + '.woff2', new URL(font));
+}
 const types = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.woff2':'font/woff2' };
 
 const server = http.createServer(async (req, res) => {
@@ -83,8 +88,8 @@ const server = http.createServer(async (req, res) => {
     if (method === 'GET' && path === '/health') { await db.listHealth(); return json(200, { ok:true }); }
     if (method === 'GET' && assets.has(path)) {
       const file = assets.get(path);
-      const content = await readFile(new URL('./' + file, import.meta.url));
-      res.writeHead(200, { 'Content-Type': types[extname(file)] });
+      const content = await readFile(file);
+      res.writeHead(200, { 'Content-Type': types[extname(file.pathname)] });
       return res.end(content);
     }
     if (method === 'GET' && path === '/api/session') return json(200, { authenticated: authenticated(req), demo: !password });

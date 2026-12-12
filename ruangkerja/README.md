@@ -7,7 +7,6 @@ Aplikasi manajemen karyawan berbahasa Indonesia dengan Node.js 24. Admin dapat m
 Dari folder utama repositori, jalankan:
 
 ```sh
-cd ruangkerja
 npm ci
 npm start
 ```
@@ -17,8 +16,8 @@ Buka http://127.0.0.1:3000. Mode demo lokal menyediakan 12 profil fiktif dan men
 ## Deploy dari GitHub ke Skalo
 
 1. Di akun Skalo Anda, siapkan proyek aplikasi dan database PostgreSQL yang dapat diakses oleh aplikasi. Salin URL koneksi lengkap sesuai konfigurasi TLS penyedia.
-2. Hubungkan repositori GitHub `SukmadiArdi/Workshop` dan pilih cabang `main`. Gunakan `ruangkerja` sebagai direktori kerja dan konteks build. Folder ini memuat `Dockerfile` dan `package-lock.json`.
-3. Untuk build berbasis Docker, gunakan `Dockerfile` di folder tersebut. Untuk runtime Node native, gunakan Node.js 24, perintah instalasi `npm ci --omit=dev`, dan perintah mulai `npm start`.
+2. Hubungkan repositori GitHub `SukmadiArdi/Workshop` dan pilih cabang `main`. Untuk Railpack, gunakan akar repositori (`.`) sebagai direktori aplikasi.
+3. Railpack mendeteksi Node.js 24 dari `package.json` di akar, memasang dependensi workspace, lalu menjalankan `npm start`. Biarkan perintah build pada pengaturan otomatis. Jika menggunakan Dockerfile, gunakan folder `ruangkerja` sebagai konteks build Docker.
 4. Atur variabel di pengaturan aplikasi sebelum deploy.
 
 | Variabel | Nilai |

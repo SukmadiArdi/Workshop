@@ -1,0 +1,10 @@
+{
+  "name": "workshop",
+  "private": true,
+  "workspaces": ["ruangkerja"],
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "start": "npm start --workspace=ruangkerja",
+    "test": "npm test --workspace=ruangkerja"
+  }
+}
