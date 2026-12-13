@@ -7,10 +7,10 @@
   <link rel="icon" href="data:,"><link rel="stylesheet" href="/icons.css"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
 </head>
 <body>
-<header><div class="bar">
+<header hidden><div class="bar">
   <a class="brand" href="/" aria-label="Ruangkerja, beranda"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span>Ruangkerja</a>
   <nav aria-label="Navigasi utama"><button data-tab="directory" class="selected"><i class="ti ti-users"></i>Direktori</button><button data-tab="departments"><i class="ti ti-building-community"></i>Departemen</button></nav>
-  <div class="identity"><span class="avatar admin">HR</span><div><strong>Admin HR</strong><small id="mode">Ruang kerja</small></div><button id="logout" class="icon" aria-label="Keluar" title="Keluar" hidden><i class="ti ti-logout"></i></button></div>
+  <div class="identity"><span class="avatar admin">HR</span><div><strong id="identity">Admin HR</strong><small id="mode">Ruang kerja</small></div><button id="logout" class="icon" aria-label="Keluar" title="Keluar" hidden><i class="ti ti-logout"></i></button></div>
 </div></header>
 <main id="workspace" hidden>
   <div class="crumb"><i class="ti ti-layout-dashboard"></i> Ruang kerja <i class="ti ti-chevron-right"></i> <span id="crumb"></span></div>
@@ -33,7 +33,21 @@
   <section class="panel" id="departments" hidden><div class="section-head"><h2>Daftar departemen</h2></div><div id="groups"></div></section>
 </main>
 <div id="notice" role="status"></div>
-<section id="login" class="login panel" hidden><div class="brand"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span>Ruangkerja</div><h1>Masuk sebagai admin</h1><p>Masuk untuk mengelola direktori karyawan.</p><form id="login-form"><label>Kata sandi<input id="password" type="password" required autocomplete="current-password"></label><p class="error" id="login-error" role="alert"></p><button class="primary">Masuk</button></form></section>
+<section id="login" class="login panel" hidden>
+  <div class="brand"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span>Ruangkerja</div>
+  <h1>Masuk ke Ruangkerja</h1>
+  <div class="demo-access">
+    <label for="demo-password">Kata sandi demo</label>
+    <div class="demo-credential"><input id="demo-password" value="CobaTim24" readonly spellcheck="false"><button id="copy-demo" type="button" class="secondary">Salin</button></div>
+    <p>Tempel kata sandi demo di bawah untuk mencoba data contoh. Perubahan demo hilang saat keluar atau memuat ulang halaman.</p>
+    <span id="copy-status" role="status"></span>
+  </div>
+  <form id="login-form">
+    <label>Kata sandi demo atau admin<input id="password" type="password" required autocomplete="current-password"></label>
+    <p class="error" id="login-error" role="alert"></p><button class="primary">Masuk</button>
+  </form>
+  <button type="button" class="secondary" id="local-workspace" hidden>Buka direktori lokal tersimpan</button>
+</section>
 <dialog id="editor"><form id="employee-form"><div class="dialog-head"><h2 id="editor-title"></h2><button type="button" class="icon close" aria-label="Tutup">×</button></div>
   <div class="form-fields"><label>Nama lengkap<input name="name" maxlength="100" required></label><label>Email kerja<input name="email" type="email" maxlength="254" required></label>
   <label>Departemen<input name="department" maxlength="80" list="dept-list" required><datalist id="dept-list"></datalist></label><label>Jabatan<input name="role" maxlength="100" required></label><label>Status kerja<select name="employment"><option>Tetap</option><option>Kontrak</option><option>Magang</option></select></label><label>Tanggal bergabung<input name="joined" type="date" required></label></div>

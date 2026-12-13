@@ -28,6 +28,6 @@ Buka http://127.0.0.1:3000. Mode demo lokal menyediakan 12 profil fiktif dan men
 | `PORT` | Gunakan port yang disediakan platform. Nilai bawaan aplikasi adalah `3000`. |
 
 5. Jalankan satu instance aplikasi dan aktifkan akses HTTPS. Sesi admin disimpan di memori selama maksimal delapan jam dan berakhir saat aplikasi dimulai ulang. Profil karyawan disimpan di PostgreSQL. Tabel dibuat otomatis pada startup.
-6. Setelah deployment berhasil, buka `/health` di domain aplikasi. Respons yang diharapkan adalah `{"ok":true}`. Buka halaman utama, masuk sebagai admin, lalu tambahkan karyawan pertama.
+6. Setelah deployment berhasil, buka `/health` di domain aplikasi. Respons yang diharapkan adalah `{"ok":true}`. Di halaman login, pengunjung dapat menyalin kata sandi demo untuk mencoba 12 profil contoh. Perubahan demo disimpan di memori tab dan hilang saat keluar atau memuat ulang halaman. Gunakan `ADMIN_PASSWORD` untuk mengelola direktori di PostgreSQL.
 
 Dashboard Skalo tersedia di https://app.skalo.id/. Nama menu dan opsi build dapat berbeda menurut workspace. Database lokal, kata sandi, dan URL koneksi produksi tidak disertakan dalam repositori.

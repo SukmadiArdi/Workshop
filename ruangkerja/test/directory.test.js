@@ -65,6 +65,11 @@ test('data privat, sesi login dan logout', async t => {
   const server = await launch({SQLITE_PATH:join(dir,'private.db'), ADMIN_PASSWORD:password});
   t.after(async () => { await server.stop(); await rm(dir,{recursive:true,force:true}); });
   assert.equal((await server.call('/api/employees')).status,401);
+  const html = await (await server.call('/')).text();
+  const demoPassword = html.match(/id="demo-password" value="([^"]+)"/)[1];
+  const demoLogin = await server.call('/api/login','POST',{password:demoPassword});
+  assert.equal(demoLogin.status,401);
+  assert.equal(demoLogin.headers.get('set-cookie'),null);
   assert.equal((await server.call('/api/login','POST',{password:'invalid'})).status,401);
   const login = await server.call('/api/login','POST',{password});
   assert.equal(login.status,200);

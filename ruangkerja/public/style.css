@@ -643,6 +643,27 @@ tbody tr:hover {
   margin-top: 20px;
 }
 
+.demo-access {
+  margin-top: 18px;
+  padding: 16px;
+  background: #f2f7f4;
+  border-radius: 10px;
+}
+
+.demo-credential {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.demo-access p, #copy-status {
+  font-size: .85rem;
+}
+
+#local-workspace {
+  margin-top: 12px;
+}
+
 .login .primary {
   width: 100%;
 }

@@ -1,5 +1,7 @@
+import { sampleEmployees } from './demo.js';
+
 const $ = id => document.getElementById(id);
-const state = { people: [], tab: 'directory', page: 1, size: 8, editing: null };
+const state = { people: [], tab: 'directory', page: 1, size: 8, editing: null, visitorDemo: false };
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const field = name => $('employee-form').elements.namedItem(name);
 const fields = ['name','email','role','department','employment','joined'];
@@ -13,8 +15,14 @@ function message(text) {
 
 function showLogin() {
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  state.visitorDemo = false;
+  state.tab = 'directory';
+  state.page = 1;
   state.people = [];
   state.editing = null;
+  $('search').value = $('dept').value = $('status').value = '';
+  $('password').value = $('login-error').textContent = $('copy-status').textContent = '';
+  $('employee-form').reset();
   $('rows').replaceChildren();
   $('groups').replaceChildren();
   $('workspace').hidden = true;
@@ -93,10 +101,16 @@ async function refresh() {
 }
 async function start() {
   const session = await api('/api/session');
-  if (!session.authenticated) return showLogin();
+  $('local-workspace').hidden = !session.demo;
+  if (!session.authenticated || session.demo) return showLogin();
   await refresh();
-  $('mode').textContent = session.demo ? 'Demo lokal' : 'Administrator';
-  $('logout').hidden = session.demo;
+  showWorkspace('Admin HR', 'Administrator');
+}
+
+function showWorkspace(identity, mode) {
+  $('identity').textContent = identity;
+  $('mode').textContent = mode;
+  $('logout').hidden = false;
   $('login').hidden = true;
   $('workspace').hidden = false;
   document.querySelector('header').hidden = false;
@@ -139,7 +153,16 @@ $('employee-form').onsubmit = async event => {
   $('save').disabled = true;
   $('form-error').textContent = '';
   try {
-    const saved = await api(p ? '/api/employees/' + p.id : '/api/employees', p ? 'PUT' : 'POST', {...data, version:p?.version});
+    let saved;
+    if (state.visitorDemo) {
+      for (const key of fields) data[key] = data[key].trim();
+      if (fields.some(key => !data[key])) throw new Error('Periksa kembali isian formulir.');
+      data.email = data.email.toLowerCase();
+      if (state.people.some(row => row.id !== p?.id && row.email === data.email)) throw new Error('Email sudah terdaftar.');
+      saved = { ...data, id: p?.id ?? crypto.randomUUID() };
+    } else {
+      saved = await api(p ? '/api/employees/' + p.id : '/api/employees', p ? 'PUT' : 'POST', {...data, version:p?.version});
+    }
     state.people = [...state.people.filter(row => row.id !== saved.id), saved].sort((a,b)=>a.name.localeCompare(b.name,'id'));
     $('search').value = $('dept').value = $('status').value = '';
     state.tab = 'directory';
@@ -157,7 +180,7 @@ $('remove').onclick = async () => {
   const p = state.editing;
   $('remove').disabled = true;
   try {
-    await api('/api/employees/' + p.id,'DELETE',{version:p.version});
+    if (!state.visitorDemo) await api('/api/employees/' + p.id,'DELETE',{version:p.version});
     state.people = state.people.filter(row => row.id !== p.id);
     $('confirm').close(); $('editor').close(); render(); message('Karyawan dihapus.');
   } catch (e) { $('delete-error').textContent = e.message; }
@@ -174,13 +197,37 @@ $('export').onclick = () => {
   const link = document.createElement('a'); link.href = url; link.download = 'direktori-karyawan.csv'; link.click();
   setTimeout(() => URL.revokeObjectURL(url),1000);
 };
+$('copy-demo').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('demo-password').value);
+    $('copy-status').textContent = 'Tersalin. Tempel di kolom kata sandi.';
+    $('password').focus();
+  } catch {
+    $('demo-password').focus();
+    $('demo-password').select();
+    $('copy-status').textContent = 'Kata sandi dipilih. Gunakan perintah Salin di perangkat Anda.';
+  }
+};
+$('local-workspace').onclick = async () => {
+  try { await refresh(); showWorkspace('Admin HR', 'Demo lokal'); }
+  catch (e) { $('login-error').textContent = e.message; }
+};
 $('login-form').onsubmit = async event => {
   event.preventDefault();
   $('login-error').textContent = '';
+  if ($('password').value === $('demo-password').defaultValue) {
+    state.visitorDemo = true;
+    state.people = sampleEmployees().map(person => ({ ...person, id: crypto.randomUUID() }));
+    $('password').value = '';
+    render();
+    showWorkspace('Pengunjung', 'Demo · Data contoh');
+    return;
+  }
   try { await api('/api/login','POST',{password:$('password').value}); $('password').value = ''; await start(); }
   catch (e) { $('login-error').textContent = e.message; }
 };
 $('logout').onclick = async () => {
+  if (state.visitorDemo || !$('local-workspace').hidden) return showLogin();
   try { await api('/api/logout','POST',{}); showLogin(); }
   catch (e) { message(e.message); }
 };

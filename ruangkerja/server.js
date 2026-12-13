@@ -60,6 +60,7 @@ const iconStylesheet = new URL(import.meta.resolve('@tabler/icons-webfont/dist/t
 const assets = new Map([
   ['/', new URL('./public/index.html', import.meta.url)],
   ['/app.js', new URL('./public/app.js', import.meta.url)],
+  ['/demo.js', new URL('./public/demo.js', import.meta.url)],
   ['/style.css', new URL('./public/style.css', import.meta.url)],
   ['/icons.css', iconStylesheet]
 ]);
